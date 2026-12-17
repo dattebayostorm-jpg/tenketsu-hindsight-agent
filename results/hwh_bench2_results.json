@@ -1,0 +1,147 @@
+[
+  {
+    "app": "Spotify",
+    "goal": "go to the Home page",
+    "run": 1,
+    "ok": true,
+    "seconds": 5.66,
+    "replay": false,
+    "plans": 1,
+    "plan_ms": 1392,
+    "ocr_ms": 296,
+    "scan_ms": 650,
+    "steps": 1,
+    "screen_clicks": 1,
+    "error": "",
+    "did": [
+      {
+        "op": "press",
+        "name": "Running the Spotify tests again: Home",
+        "role": "ScreenText"
+      }
+    ]
+  },
+  {
+    "app": "Spotify",
+    "goal": "go to the Home page",
+    "run": 2,
+    "ok": false,
+    "seconds": 2.21,
+    "replay": false,
+    "plans": 1,
+    "plan_ms": 661,
+    "ocr_ms": 105,
+    "scan_ms": 189,
+    "steps": 1,
+    "screen_clicks": 0,
+    "error": "'Close this view' looks irreversible: ask the user to do it",
+    "did": [
+      {
+        "op": "press",
+        "name": "Close this view"
+      }
+    ]
+  },
+  {
+    "app": "Spotify",
+    "goal": "open the Search page",
+    "run": 1,
+    "ok": false,
+    "seconds": 2.66,
+    "replay": false,
+    "plans": 1,
+    "plan_ms": 884,
+    "ocr_ms": 90,
+    "scan_ms": 228,
+    "steps": 1,
+    "screen_clicks": 0,
+    "error": "'Close this view' looks irreversible: ask the user to do it",
+    "did": [
+      {
+        "op": "press",
+        "name": "Close this view"
+      }
+    ]
+  },
+  {
+    "app": "Spotify",
+    "goal": "open the Search page",
+    "run": 2,
+    "ok": true,
+    "seconds": 5.75,
+    "replay": false,
+    "plans": 2,
+    "plan_ms": 2278,
+    "ocr_ms": 138,
+    "scan_ms": 178,
+    "steps": 3,
+    "screen_clicks": 1,
+    "error": "",
+    "did": [
+      {
+        "op": "press",
+        "name": "open Search",
+        "role": "ScreenText"
+      },
+      {
+        "op": "set",
+        "name": "Address and search bar",
+        "text": "https://open.spotify.com/search"
+      },
+      {
+        "key": "enter"
+      }
+    ]
+  },
+  {
+    "app": "Spotify",
+    "goal": "search for lofi beats (just show the results, do not play anything)",
+    "run": 1,
+    "ok": false,
+    "seconds": 2.24,
+    "replay": false,
+    "plans": 1,
+    "plan_ms": 1407,
+    "ocr_ms": 116,
+    "scan_ms": 157,
+    "steps": 1,
+    "screen_clicks": 0,
+    "error": "'Close this view' looks irreversible: ask the user to do it",
+    "did": [
+      {
+        "op": "press",
+        "name": "Close this view"
+      }
+    ]
+  },
+  {
+    "app": "Spotify",
+    "goal": "search for lofi beats (just show the results, do not play anything)",
+    "run": 2,
+    "ok": true,
+    "seconds": 3.87,
+    "replay": false,
+    "plans": 1,
+    "plan_ms": 1210,
+    "ocr_ms": 134,
+    "scan_ms": 208,
+    "steps": 3,
+    "screen_clicks": 1,
+    "error": "",
+    "did": [
+      {
+        "op": "press",
+        "name": "open Search",
+        "role": "ScreenText"
+      },
+      {
+        "op": "set",
+        "name": "Address and search bar",
+        "text": "lofi beats"
+      },
+      {
+        "key": "enter"
+      }
+    ]
+  }
+]

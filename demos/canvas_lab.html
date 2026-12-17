@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canvas Lab | shapes 0 | colour none</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f172a; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<!-- HWH test app: EVERYTHING is drawn on one canvas, aria-hidden, so Windows UI Automation sees no buttons at all
+     (like a game, Blender or any custom-drawn app). State is mirrored in the tab title so a test can check it. -->
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+const cv = document.getElementById("c"), cx = cv.getContext("2d");
+const S = { shapes: [], colour: "none", mode: "Circle" };
+const BTN = [
+  { t: "Add Shape", x: 40, y: 40 }, { t: "Circle Mode", x: 40, y: 110 }, { t: "Square Mode", x: 40, y: 180 },
+  { t: "Paint Red", x: 40, y: 250 }, { t: "Paint Blue", x: 40, y: 320 }, { t: "Paint Green", x: 40, y: 390 },
+  { t: "Reset Canvas", x: 40, y: 480 },
+];
+function size() { cv.width = innerWidth; cv.height = innerHeight; draw(); }
+function draw() {
+  cx.fillStyle = "#0f172a"; cx.fillRect(0, 0, cv.width, cv.height);
+  cx.font = "600 28px Segoe UI"; cx.fillStyle = "#e2e8f0"; cx.fillText("Canvas Lab", 300, 60);
+  cx.font = "16px Segoe UI"; cx.fillStyle = "#94a3b8";
+  cx.fillText("Mode: " + S.mode + "    Colour: " + S.colour + "    Shapes: " + S.shapes.length, 300, 92);
+  for (const b of BTN) {
+    cx.fillStyle = "#1e293b"; cx.beginPath(); cx.roundRect(b.x, b.y, 200, 50, 12); cx.fill();
+    cx.fillStyle = "#e2e8f0"; cx.font = "600 18px Segoe UI"; cx.fillText(b.t, b.x + 24, b.y + 32);
+  }
+  S.shapes.forEach((s, i) => {
+    const x = 320 + (i % 8) * 90, y = 150 + Math.floor(i / 8) * 90;
+    cx.fillStyle = { red: "#ef4444", blue: "#3b82f6", green: "#22c55e", none: "#64748b" }[s.c];
+    if (s.k === "Circle") { cx.beginPath(); cx.arc(x + 30, y + 30, 30, 0, 7); cx.fill(); } else cx.fillRect(x, y, 60, 60);
+  });
+  document.title = "Canvas Lab | shapes " + S.shapes.length + " | mode " + S.mode.toLowerCase() + " | colour " + S.colour;
+}
+cv.addEventListener("click", e => {
+  const b = BTN.find(b => e.clientX >= b.x && e.clientX <= b.x + 200 && e.clientY >= b.y && e.clientY <= b.y + 50);
+  if (!b) return;
+  if (b.t === "Add Shape") S.shapes.push({ k: S.mode, c: S.colour });
+  if (b.t === "Circle Mode") S.mode = "Circle";
+  if (b.t === "Square Mode") S.mode = "Square";
+  if (b.t.startsWith("Paint")) { S.colour = b.t.split(" ")[1].toLowerCase(); S.shapes.forEach(s => s.c = S.colour); }
+  if (b.t === "Reset Canvas") { S.shapes = []; S.colour = "none"; S.mode = "Circle"; }
+  draw();
+});
+addEventListener("resize", size); size();
+</script>
+</body>
+</html>

@@ -1,0 +1,1328 @@
+{
+  "clock": {
+    "label": "Clock",
+    "title": "Clock",
+    "tasks": [
+      {
+        "task": "open the Alarm tab",
+        "fresh_s": 6.24,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Alarm"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.93,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "go to the Timer view",
+        "fresh_s": 1.3,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Timer"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.72,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "navigate to the World clock section",
+        "fresh_s": 2.35,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "World clock"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.82,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "open the Settings page",
+        "fresh_s": 1.65,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Settings"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.69,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 12:50"
+  },
+  "calculator": {
+    "label": "Calculator",
+    "title": "Calculator",
+    "tasks": [
+      {
+        "task": "Open the History tab",
+        "fresh_s": 3.1,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "History",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.47,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Switch to the Memory tab",
+        "fresh_s": 2.93,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Memory",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.97,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Click the Open Navigation button",
+        "fresh_s": 2.16,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Open Navigation"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.73,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the System menu",
+        "fresh_s": 1.54,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "System"
+          }
+        ],
+        "error": "'System' can't be pressed without the mouse"
+      }
+    ],
+    "when": "2026-12-17 12:51"
+  },
+  "character map": {
+    "label": "Character Map",
+    "title": "Character Map",
+    "tasks": [
+      {
+        "task": "Open the Advanced view",
+        "fresh_s": 3.02,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "toggle",
+            "name": "Advanced view"
+          }
+        ],
+        "error": "blocked in learning mode (not navigation-only)"
+      },
+      {
+        "task": "Go to the Help page",
+        "fresh_s": 2.32,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Help"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.49,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Font dropdown",
+        "fresh_s": 1.48,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "expand",
+            "name": "Font :"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.76,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the System menu",
+        "fresh_s": 1.4,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "key": "alt+space"
+          }
+        ],
+        "error": "blocked in learning mode (not navigation-only)"
+      }
+    ],
+    "when": "2026-12-17 12:53"
+  },
+  "control panel": {
+    "label": "Control Panel",
+    "title": "Control Panel",
+    "tasks": [
+      {
+        "task": "Open the System and Security section",
+        "fresh_s": 3.91,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "System and Security"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.77,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "Navigate to the Programs page",
+        "fresh_s": 2.99,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Programs"
+          }
+        ],
+        "error": "",
+        "replay_s": 2.4,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "View the Hardware and Sound menu",
+        "fresh_s": 4.97,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Hardware and Sound"
+          },
+          {
+            "op": "press",
+            "name": "Hardware and Sound"
+          }
+        ],
+        "error": "",
+        "replay_s": 3.35,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "Open the User Accounts hyperlink",
+        "fresh_s": 1.17,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "User Accounts"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.32,
+        "replay_ok": true,
+        "replayed": false
+      }
+    ],
+    "when": "2026-12-17 12:54"
+  },
+  "excel": {
+    "label": "Excel",
+    "title": "Excel",
+    "tasks": [
+      {
+        "task": "open the Recent tab",
+        "fresh_s": 5.02,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Recent"
+          }
+        ],
+        "error": "",
+        "replay_s": 47.67,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "go to the Favorites tab",
+        "fresh_s": 1.39,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Favorites"
+          }
+        ],
+        "error": "",
+        "replay_s": 5.43,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "open the File menu",
+        "fresh_s": 2.25,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "File"
+          }
+        ],
+        "error": "'File' can't be pressed without the mouse"
+      },
+      {
+        "task": "navigate to the Shared with Me tab",
+        "fresh_s": 1.72,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Shared with Me"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.98,
+        "replay_ok": false,
+        "replayed": false
+      }
+    ],
+    "when": "2026-12-17 12:55"
+  },
+  "file explorer": {
+    "label": "File Explorer",
+    "title": "Home - File Explorer",
+    "tasks": [
+      {
+        "task": "Open the Recent tab",
+        "fresh_s": 1.68,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Recent"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.07,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Navigate to the Pictures folder in the navigation pane",
+        "fresh_s": 2.5,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Pictures (pinned)"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.65,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Expand the Quick access section",
+        "fresh_s": 1.52,
+        "fresh_ok": true,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "task": "Open the System menu bar",
+        "fresh_s": 2.22,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "System"
+          }
+        ],
+        "error": "'System' can't be pressed without the mouse"
+      }
+    ],
+    "when": "2026-12-17 12:57"
+  },
+  "media player": {
+    "label": "Media Player",
+    "title": "Media Player",
+    "tasks": [
+      {
+        "task": "Go to the Music library",
+        "fresh_s": 1.36,
+        "fresh_ok": true,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "task": "Open the Settings page",
+        "fresh_s": 1.41,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Settings"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.67,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Navigate to the Playlists section",
+        "fresh_s": 0.85,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Playlists"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.73,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Video library",
+        "fresh_s": 1.18,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Video library"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.11,
+        "replay_ok": true,
+        "replayed": false
+      }
+    ],
+    "when": "2026-12-17 12:57"
+  },
+  "microsoft clipchamp": {
+    "label": "Microsoft Clipchamp",
+    "title": "Microsoft Clipchamp",
+    "tasks": [
+      {
+        "task": "Open the Templates tab",
+        "fresh_s": 1.26,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Templates"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.74,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Go to the Home page",
+        "fresh_s": 2.07,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Home"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.63,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the System menu",
+        "fresh_s": 2.24,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "System"
+          }
+        ],
+        "error": "'System' can't be pressed without the mouse"
+      }
+    ],
+    "when": "2026-12-17 12:58"
+  },
+  "microsoft store": {
+    "label": "Microsoft Store",
+    "title": "Microsoft Store",
+    "tasks": [
+      {
+        "task": "Open the Apps list item",
+        "fresh_s": 1.33,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Apps"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.07,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Go to the Gaming page",
+        "fresh_s": 2.78,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Gaming"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.79,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "View the Library section",
+        "fresh_s": 3.52,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Library",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 2.38,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Downloads page",
+        "fresh_s": 2.39,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Downloads. Updates available"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.88,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 12:58"
+  },
+  "microsoft to do": {
+    "label": "Microsoft To Do",
+    "title": "Microsoft To Do",
+    "tasks": [
+      {
+        "task": "Open the My Day list",
+        "fresh_s": 1.53,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "My Day, more options available"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.84,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Go to the Important list",
+        "fresh_s": 2.29,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Important, more options available"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.89,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the List options menu",
+        "fresh_s": 1.12,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "List options"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.86,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "Open the User menu",
+        "fresh_s": 1.52,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "User menu."
+          }
+        ],
+        "error": "",
+        "replay_s": 1.58,
+        "replay_ok": true,
+        "replayed": false
+      }
+    ],
+    "when": "2026-12-17 12:59"
+  },
+  "news": {
+    "label": "News",
+    "title": "News",
+    "tasks": [
+      {
+        "task": "Open the Today tab",
+        "fresh_s": 1.54,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Today"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.68,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Navigate to the Video Hub section",
+        "fresh_s": 1.16,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Video Hub"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.97,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Settings page",
+        "fresh_s": 1.56,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Settings"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.91,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Switch to the Sponsored tab",
+        "fresh_s": 38.5,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Back"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.22,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 13:00"
+  },
+  "notepad": {
+    "label": "Notepad",
+    "title": "Untitled - Notepad",
+    "tasks": [
+      {
+        "task": "Open the File menu",
+        "fresh_s": 2.17,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "File"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.77,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Settings page",
+        "fresh_s": 2.24,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Settings"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.69,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "Open the Writing tools panel",
+        "fresh_s": 1.24,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Writing tools"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.67,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 13:01"
+  },
+  "paint": {
+    "label": "Paint",
+    "title": "Untitled - Paint",
+    "tasks": [
+      {
+        "task": "Open the File menu",
+        "fresh_s": 1.79,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "File"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.21,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Edit menu",
+        "fresh_s": 1.42,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Edit"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.7,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Shapes list",
+        "fresh_s": 1.82,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Shapes",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.23,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Zoom dropdown",
+        "fresh_s": 6.54,
+        "fresh_ok": false,
+        "steps": [],
+        "error": ""
+      }
+    ],
+    "when": "2026-12-17 13:02"
+  },
+  "photos": {
+    "label": "Photos",
+    "title": "Photos",
+    "tasks": [
+      {
+        "task": "open the Moments tab",
+        "fresh_s": 4.29,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Moments",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.09,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "go to the Gallery view",
+        "fresh_s": 1.33,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Gallery",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 2.88,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "open the People section",
+        "fresh_s": 1.35,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "People",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.06,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "open the Albums page",
+        "fresh_s": 1.47,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Albums",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.27,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 13:03"
+  },
+  "powerpoint": {
+    "label": "PowerPoint",
+    "title": "PowerPoint",
+    "tasks": [
+      {
+        "task": "open the File menu",
+        "fresh_s": 4.67,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "File"
+          }
+        ],
+        "error": "'File' can't be pressed without the mouse"
+      },
+      {
+        "task": "go to the Recent tab",
+        "fresh_s": 1.09,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Recent"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.95,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "open the Favorites tab",
+        "fresh_s": 25.36,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "File Tab"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.07,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "go to the Shared with Me tab",
+        "fresh_s": 1.5,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Shared with Me"
+          }
+        ],
+        "error": "",
+        "replay_s": 3.59,
+        "replay_ok": true,
+        "replayed": false
+      }
+    ],
+    "when": "2026-12-17 13:04"
+  },
+  "snipping tool": {
+    "label": "Snipping Tool",
+    "title": "Snipping Tool",
+    "tasks": [
+      {
+        "task": "Open the Snipping Area drop-down menu",
+        "fresh_s": 2.4,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Snipping Area Drop-down Menu"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.65,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the Snip Delay drop-down menu",
+        "fresh_s": 0.98,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Snip Delay Drop-down Menu"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.64,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the More app bar menu",
+        "fresh_s": 2.13,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "More app bar"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.7,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the System menu",
+        "fresh_s": 2.08,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "System"
+          }
+        ],
+        "error": "'System' can't be pressed without the mouse"
+      }
+    ],
+    "when": "2026-12-17 13:06"
+  },
+  "sticky notes": {
+    "label": "Sticky Notes",
+    "title": "Sticky Notes",
+    "tasks": [
+      {
+        "task": "Dismiss the sign-in prompt to open the notes list",
+        "fresh_s": 1.77,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Dismiss"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.74,
+        "replay_ok": true,
+        "replayed": false
+      },
+      {
+        "task": "Open the Privacy Policy",
+        "fresh_s": 1.52,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Settings"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.58,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Open the account selection screen",
+        "fresh_s": 1.05,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Sign in"
+          }
+        ],
+        "error": "blocked in learning mode (not navigation-only)"
+      },
+      {
+        "task": "Open the Settings page",
+        "fresh_s": 1.26,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Settings",
+            "role": "ScreenText"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.43,
+        "replay_ok": true,
+        "replayed": false
+      }
+    ],
+    "when": "2026-12-17 13:06"
+  },
+  "weather": {
+    "label": "Weather",
+    "title": "Weather",
+    "tasks": [
+      {
+        "task": "open the Forecast tab",
+        "fresh_s": 1.44,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Forecast"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.93,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "go to the Maps page",
+        "fresh_s": 2.29,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Maps"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.97,
+        "replay_ok": false,
+        "replayed": true
+      },
+      {
+        "task": "open the Historical Weather view",
+        "fresh_s": 1.61,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Historical Weather"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.84,
+        "replay_ok": false,
+        "replayed": true
+      },
+      {
+        "task": "open the Favourites list",
+        "fresh_s": 2.62,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Favourites"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.29,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 13:07"
+  },
+  "windows media player legacy": {
+    "label": "Windows Media Player Legacy",
+    "title": "Windows Media Player Legacy",
+    "tasks": [
+      {
+        "task": "Open the System menu",
+        "fresh_s": 64.97,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "System"
+          }
+        ],
+        "error": "'System' can't be pressed without the mouse"
+      },
+      {
+        "task": "View the Privacy Statement",
+        "fresh_s": 1.4,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "To learn more about Recommended settings, read the Privacy S"
+          }
+        ],
+        "error": "",
+        "replay_s": 1.03,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "Proceed to the next page",
+        "fresh_s": 1.46,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Finish"
+          }
+        ],
+        "error": "'Finish' can't be pressed without the mouse"
+      },
+      {
+        "task": "Close the setup window",
+        "fresh_s": 1.04,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Close"
+          }
+        ],
+        "error": "'Close' looks irreversible: ask the user to do it"
+      }
+    ],
+    "when": "2026-12-17 13:08"
+  },
+  "word": {
+    "label": "Word",
+    "title": "Word",
+    "tasks": [
+      {
+        "task": "open the File menu",
+        "fresh_s": 4.06,
+        "fresh_ok": false,
+        "steps": [
+          {
+            "op": "press",
+            "name": "File"
+          }
+        ],
+        "error": "'File' can't be pressed without the mouse"
+      },
+      {
+        "task": "go to the Favorites tab",
+        "fresh_s": 1.52,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Favorites"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.81,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "switch to the Shared with Me tab",
+        "fresh_s": 1.12,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Shared with Me"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.96,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "open the Account page",
+        "fresh_s": 10.93,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Account"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.75,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 13:10"
+  },
+  "visual studio code": {
+    "label": "Visual Studio Code",
+    "title": "Welcome - Visual Studio Code",
+    "tasks": [
+      {
+        "task": "open the Explorer tab",
+        "fresh_s": 9.7,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Explorer (Ctrl+Shift+E)"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.83,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "go to the Search tab",
+        "fresh_s": 2.37,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Search (Ctrl+Shift+F)"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.71,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "open the Source Control view",
+        "fresh_s": 1.48,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Source Control (Ctrl+Shift+G)"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.69,
+        "replay_ok": true,
+        "replayed": true
+      },
+      {
+        "task": "show the Extensions panel",
+        "fresh_s": 0.89,
+        "fresh_ok": true,
+        "steps": [
+          {
+            "op": "press",
+            "name": "Extensions (Ctrl+Shift+X)"
+          }
+        ],
+        "error": "",
+        "replay_s": 0.85,
+        "replay_ok": true,
+        "replayed": true
+      }
+    ],
+    "when": "2026-12-17 13:11"
+  }
+}

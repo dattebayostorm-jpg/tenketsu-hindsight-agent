@@ -1,0 +1,40 @@
+{
+  "goal": "calculate 82 times 11",
+  "expected": "902",
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 2.8,
+      "mode": "AI plan + memory hints",
+      "steps": 7,
+      "steps_ok": true,
+      "uia_presses": 7,
+      "display": "902",
+      "correct": true,
+      "error": ""
+    },
+    {
+      "run": 2,
+      "seconds": 1.5,
+      "mode": "memory replay",
+      "steps": 7,
+      "steps_ok": true,
+      "uia_presses": 7,
+      "display": "902",
+      "correct": true,
+      "error": ""
+    },
+    {
+      "run": 3,
+      "seconds": 1.7,
+      "mode": "memory replay",
+      "steps": 7,
+      "steps_ok": true,
+      "uia_presses": 7,
+      "display": "902",
+      "correct": true,
+      "error": ""
+    }
+  ],
+  "when": "2026-12-17 12:31"
+}
