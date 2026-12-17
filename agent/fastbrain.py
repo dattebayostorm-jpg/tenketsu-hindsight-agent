@@ -19,7 +19,7 @@ CHAIN = [
 _BENCH = {}
 
 
-def complete(prompt, max_tokens=600, temperature=0.1):
+def complete(prompt, max_tokens=600, temperature=0.1, strong=False):
     """(text, label) from the first fast provider that answers."""
     errors = []
     for name, url, keyname, model in CHAIN:

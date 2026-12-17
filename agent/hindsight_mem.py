@@ -171,8 +171,12 @@ def remember_chat(user_text, reply=""):
 
 
 def _goal_tag(goal):
+    """Tag for an EXACT goal: readable start + a fingerprint of the whole text, so two long goals that begin the
+    same way (same first words, different numbers) never share a replay."""
+    import hashlib
     import re
-    return "goal:" + re.sub(r"[^a-z0-9]+", "-", goal.lower()).strip("-")[:60]
+    norm = re.sub(r"[^a-z0-9]+", "-", goal.lower()).strip("-")
+    return "goal:" + norm[:40] + "-" + hashlib.sha1(norm.encode()).hexdigest()[:10]
 
 
 def replay_steps(goal, app, seconds=4):
@@ -215,6 +219,39 @@ def task_memory(goal, app, seconds=2.0):
         return replay, hints
     out = with_timeout(_go, seconds)
     return out if out else (None, [])
+
+
+def similar_success(goal, app, seconds=2.5):
+    """A past SUCCESSFUL task in this app that looks like `goal` but isn't identical (e.g. same budget, other
+    numbers): returns {"goal": its goal, "steps": its steps} to use as a template, or None."""
+    if not enabled():
+        return None
+    gtag = _goal_tag(goal)
+
+    def _go():
+        r = client().recall(_bank("workflows"), goal, max_tokens=2000, budget="low",
+                            tags=["app:" + app.lower(), "verified"], tags_match="all_strict")
+        for x in (r.results or []):
+            md, tg = (x.metadata or {}), (x.tags or [])
+            if gtag in tg or not md.get("steps") or not md.get("goal"):
+                continue
+            try:
+                steps = json.loads(md["steps"])
+            except Exception:
+                continue
+            if len(steps) >= 2:
+                return {"goal": md["goal"], "steps": steps}
+        return None
+    return with_timeout(_go, seconds)
+
+
+def remember_verified(goal, steps, seconds, app, check=""):
+    """A task whose RESULT was checked in the app (not just 'every step ran'): the only kind used as a template."""
+    retain("workflows", "VERIFIED task: %s\nApp: %s\nResult checked in the app: %s\nSteps: %s" %
+           (goal, app, check, json.dumps(steps, ensure_ascii=False)[:2500]), context="verified task outcome",
+           tags=["app:" + app.lower(), "ok", "verified", _goal_tag(goal)],
+           metadata={"goal": goal, "steps": json.dumps(steps, ensure_ascii=False), "seconds": round(seconds, 1),
+                     "ok": True})
 
 
 def warm():

@@ -29,6 +29,8 @@ PLAN = (
     "  {{\"op\": \"set\", \"name\": \"exact field name\", \"text\": \"...\"}}   (replace a field's text)\n"
     "  {{\"op\": \"append\", \"role\": \"Document\" or \"Edit\", \"text\": \"...\"}}   (type into the main text area)\n"
     "  {{\"key\": \"enter\"}}   (a keyboard key or shortcut, only when no control does it)\n"
+    "  {{\"type\": \"text\"}}   (type into whatever has focus; in spreadsheets \\t = next cell, \\n = next row, "
+    "e.g. \"Item\\tCost\\nRent\\t1200\\n\" fills two rows; start formulas with =)\n"
     "If the control you need is an ICON with no name in the list (a gear, a hamburger menu, the window's top-left "
     "system icon...), use {{\"op\": \"click_icon\", \"what\": \"short description of the icon and where it is\"}}.\n"
     "Items with role ScreenText were read off the screen (the app has no accessible button there): press them with "
@@ -52,7 +54,25 @@ def _app_key(w, app_match):
     return (t.rsplit(" - ", 1)[-1] or app_match).strip()[:40] or app_match
 
 
-def _ctl_text(ctrls, scr=None):
+def _relevant(rows, goal, keep=110):
+    """Big apps (Excel's ribbon) expose hundreds of controls: keep the ones that share words with the goal,
+    plus tabs, fields and menus, so the prompt is small, cheap and the plan is sharper."""
+    if not goal or len(rows) <= keep:
+        return rows
+    words = {x for x in re.findall(r"[a-z0-9]+", goal.lower()) if len(x) > 2}
+
+    def score(r):
+        name, _, role = r.rpartition(" | ")
+        nw = set(re.findall(r"[a-z0-9]+", name.lower()))
+        sc = 3 * len(nw & words)
+        if role in ("TabItem", "Edit", "ComboBox", "MenuItem", "ListItem", "Document"):
+            sc += 1
+        return sc
+    ranked = sorted(range(len(rows)), key=lambda i: (-score(rows[i]), i))[:keep]
+    return [rows[i] for i in sorted(ranked)]
+
+
+def _ctl_text(ctrls, scr=None, goal=""):
     seen, rows = set(), []
     uia_names = {(i["name"] or "").lower() for i, _ in ctrls}
     extra = [("%s | %s" % (e["name"][:50], SCREEN_ROLE)) for k, e in (scr or {}).items()
@@ -65,19 +85,36 @@ def _ctl_text(ctrls, scr=None):
         seen.add(k)
         rows.append("%s | %s" % (n[:60], i["role"]))
     n_uia = len(rows)
-    rows = rows[:150] + extra[:120]          # small prompt = fast + stays under the free rate limit
+    rows = _relevant(rows, goal) + _relevant(extra, goal, keep=60)   # small prompt = fast + under rate limits
     return "\n".join(rows)[:4500], n_uia, len(rows)
 
 
-def _brain(prompt):
+def _brain(prompt, strong=False):
     import fastbrain
-    txt, label = fastbrain.complete(prompt, max_tokens=700)
+    txt, label = fastbrain.complete(prompt, max_tokens=900 if strong else 700, strong=strong)
     m = re.search(r"\[.*\]", txt or "", re.S)
     try:
         steps = json.loads(m.group(0)) if m else []
     except Exception:
         steps = []
-    return [s for s in steps if isinstance(s, dict)], label
+    out = []
+    for st in steps:                                   # the AI sometimes mixes step formats: normalise them
+        if not isinstance(st, dict):
+            continue
+        nm = st.get("name")
+        if isinstance(nm, str) and " | " in nm:          # the AI copied "Name | Role" from the list
+            nm, _, rl = nm.partition(" | ")
+            st = dict(st, name=nm.strip())
+            if not st.get("role") and rl.strip():
+                st["role"] = rl.strip()
+        if "text" in st and "op" not in st and "type" not in st and "key" not in st:
+            st = {"type": st["text"]}
+        if st.get("type") in ("text", "keyboard") and "op" not in st:
+            if not st.get("text"):
+                continue                               # {"type": "text"} with nothing to type
+            st = {"type": st["text"]}
+        out.append(st)
+    return out, label
 
 
 def _ghost(w, ctrls, st):
@@ -197,9 +234,46 @@ def _type_fallback(w, ctrls, st, scr=None):
     return {"ok": bool(r.get("ok")), "how": "keyboard", **({"error": r.get("error")} if not r.get("ok") else {})}
 
 
+def _type(w, text):
+    """Keyboard typing into the focused app; tab / newline become real Tab / Enter key presses."""
+    import platform_win as live_screen
+    if not _front(w):
+        return {"ok": False, "error": "couldn't bring the app to the front to type"}
+    try:
+        import agent_cursor
+        agent_cursor.say(("Typing " + text.replace("\t", " ").replace("\n", " "))[:40])
+    except Exception:
+        pass
+    for part in re.split(r"(\t|\n)", text):
+        if part == "\t":
+            live_screen.act({"action": "key", "keys": "tab"})
+        elif part == "\n":
+            live_screen.act({"action": "key", "keys": "enter"})
+        elif part:
+            r = live_screen.act({"action": "type", "text": part})
+            if not r.get("ok"):
+                return r
+        time.sleep(0.02)
+    return {"ok": True, "how": "keyboard"}
+
+
+def _settle(w, timeout=2.5):
+    """Keyboard input lands wherever focus is: wait until the app has finished changing (new document, dialog)."""
+    try:
+        import delta_vision
+        delta_vision.wait_settle(w, timeout=timeout, quiet=0.25)
+    except Exception:
+        time.sleep(0.4)
+
+
 def _step(w, ctrls, st, scr=None):
     if "key" in st:
+        _settle(w, 1.5)
         return _key(w, str(st["key"]))
+    if "type" in st and "op" not in st:
+        txt = st.get("text") if st.get("type") in ("text", "keyboard") and st.get("text") else st["type"]
+        _settle(w)
+        return _type(w, str(txt))
     if "wait" in st:
         time.sleep(max(0, min(2, float(st["wait"]))))
         return {"ok": True}
@@ -439,7 +513,7 @@ def _safe_ok(st):
     return not SAFE_BLOCK.search(str(st.get("name", "")) + " " + str(st.get("what", "")))
 
 
-def run(app_match, goal, max_replans=3, window=None, safe=False):
+def run(app_match, goal, max_replans=8, window=None, safe=False, preset=None, replay_steps=None):
     """Do `goal` in the open window whose title contains `app_match`. Returns timings + steps."""
     t0 = time.time()
     try:
@@ -485,17 +559,23 @@ def run(app_match, goal, max_replans=3, window=None, safe=False):
     th.join(2.5)
     th2.join(2.0)
     replay, hints = box.get("mem") or (None, [])
+    if replay_steps and not replay:          # the caller already found the exact replay: don't wait for it twice
+        replay = list(replay_steps)
     mem_ms = _now_ms(t0)
 
     done, brains, plans, replayed = [], [], 0, False
     scr, ocr_ms = box.get("scr"), box.get("ocr_ms", 0)
     already = False
+    if preset and not replay:                     # steps adapted from a similar past success (memory template)
+        replay, replayed_from_template = None, True
+        steps = list(preset)
+        brains.append("memory-template")
     if replay:
         steps, replayed = list(replay), True
         if any(isinstance(x, dict) and x.get("role") == SCREEN_ROLE for x in steps):
             ts = time.time(); scr = _screen_elements(w); ocr_ms += _now_ms(ts)
         brains.append("hindsight-replay")
-    else:
+    elif not preset:
         steps = None
     plan_ms = 0
     while True:
@@ -507,16 +587,19 @@ def run(app_match, goal, max_replans=3, window=None, safe=False):
                 ts = time.time()
                 scr = _screen_elements(w)
                 ocr_ms += _now_ms(ts)
-            ctl, n_uia, n = _ctl_text(ctrls, scr)
+            ctl, n_uia, n = _ctl_text(ctrls, scr, goal)
             if n < 2:
                 return {"ok": False, "error": "nothing readable in this window (icons only): needs the vision path",
                         "seconds": round(time.time() - t0, 2)}
             did = ""
             if done:
-                did = "Already done (do NOT repeat): " + json.dumps([d["step"] for d in done if d["ok"]])[:1500] + "\n\n"
+                did = ("Already done (do NOT repeat): " + json.dumps([d["step"] for d in done if d["ok"]])[:1800] +
+                       "\nLook at the controls now: if every part of the goal is finished, reply []. Otherwise plan "
+                       "ONLY the remaining parts.\n\n")
             memory = ("\n\nPAST EXPERIENCE (Hindsight memory):\n" + "\n".join("- " + h for h in hints[:8])) if hints else ""
             tp = time.time()
-            steps, label = _brain(PLAN.format(title=(w.Name or app)[:80], ctl=ctl, done=did, goal=goal, memory=memory))
+            steps, label = _brain(PLAN.format(title=(w.Name or app)[:80], ctl=ctl, done=did, goal=goal, memory=memory),
+                                  strong=len(goal) > 120 or goal.lower().count(" and ") >= 2)
             plan_ms += _now_ms(tp)
             plans += 1
             brains.append(label.split("·")[0].strip() if label else "?")
@@ -533,7 +616,16 @@ def run(app_match, goal, max_replans=3, window=None, safe=False):
                 done.append({"step": st, "ok": False, "error": "blocked in learning mode (not navigation-only)"})
                 steps = []
                 break
-            r = _step(w, ctrls, st, scr)
+            try:
+                r = _step(w, ctrls, st, scr)
+            except Exception as e:              # the window was rebuilt under us (COM error): find it again, retry once
+                time.sleep(0.4)
+                w = (window if window is not None else None) or find_app_window(app_match) or w
+                ctrls = ghosthands.controls(w, refresh=True, budget=2.0)
+                try:
+                    r = _step(w, ctrls, st, scr)
+                except Exception as e2:
+                    r = {"ok": False, "error": "app window error: %s" % str(e2)[:120]}
             ok = bool(r.get("ok"))
             if not ok and "no control" in str(r.get("error", "")):
                 # the screen changed (menu / new page): look again, then re-plan the rest
@@ -564,7 +656,7 @@ def run(app_match, goal, max_replans=3, window=None, safe=False):
         else:
             # plan finished; if it stopped at a click that opens something new, look again and continue
             last = steps[-1] if steps else {}
-            if (not replayed and plans <= max_replans and last.get("op") in ("press", "expand")
+            if (not replayed and plans <= max_replans and (_multi_part(goal) or last.get("op") in ("press", "expand"))
                     and _goal_open(goal, done)):
                 time.sleep(0.2)
                 ctrls = ghosthands.controls(w, refresh=True, budget=2.0)
@@ -596,6 +688,11 @@ def run(app_match, goal, max_replans=3, window=None, safe=False):
            "vision_looks": sum(1 for d in done if d.get("how") == "vision"), "replay": replayed, "brain": brains, "steps": len(done), "done": done}
     _LOG.append(out); del _LOG[:-50]
     return out
+
+
+def _multi_part(goal):
+    g = goal.lower()
+    return any(w in g for w in (" and ", " then ", ", "))
 
 
 def _goal_open(goal, done):
@@ -643,7 +740,14 @@ def _launch(app):
             subprocess.Popen('start "" "%s"' % app, shell=True)
     t = time.time()
     while time.time() - t < 15:
-        if find_app_window(app) is not None:
+        w = find_app_window(app)
+        if w is not None:
+            if os.environ.get("TK_MAXIMIZE"):     # demos / recordings: the app fills the screen
+                try:
+                    import ctypes
+                    ctypes.windll.user32.ShowWindow(int(w.NativeWindowHandle), 3)
+                except Exception:
+                    pass
             time.sleep(0.8)
             return True
         time.sleep(0.3)
@@ -661,6 +765,92 @@ def do_goal(goal):
         return {"ok": False, "error": "couldn't open %s" % app}
     task = re.sub(r"^\s*(please\s+)?(open|launch|start)\s+(the\s+)?" + re.escape(app) + r"\s*(app)?\s*(and|,|then)?\s*",
                   "", goal, flags=re.I).strip() or goal
-    r = run(app, task)
+    big = len(task) > 120 or task.lower().count(" and ") + task.lower().count(", ") >= 3
+    r = run_big(app, task) if big else run(app, task)
     r["app_opened_in_s"] = round(time.time() - t0 - (r.get("seconds") or 0), 2)
     return r
+
+
+# ---------------- big tasks: split into small sub-tasks (each easy for a fast model), remember the whole job
+SPLIT = ("Split this computer task into 3-6 ordered sub-tasks a person would do in the app \"{app}\". "
+         "Keep every detail (names, numbers, formulas) inside the sub-task that needs it. Group all typing of one "
+         "table into ONE sub-task (type it in one go, starting at the first cell). Do not add anything the task didn't "
+         "ask for. Task: {goal}\nReply ONLY with a JSON array of strings.")
+
+
+def split_goal(app, goal):
+    import fastbrain
+    txt, _ = fastbrain.complete(SPLIT.format(app=app, goal=goal), max_tokens=500)
+    m = re.search(r"\[.*\]", txt or "", re.S)
+    try:
+        parts = [p.strip() for p in json.loads(m.group(0)) if isinstance(p, str) and p.strip()] if m else []
+    except Exception:
+        parts = []
+    return parts or [goal]
+
+
+ADAPT = ("A similar task was done successfully before in \"{app}\".\nPast task: {pgoal}\nSteps that worked (JSON): "
+         "{psteps}\n\nNew task: {goal}\nReply ONLY with the JSON array of steps for the NEW task: keep the same "
+         "structure and controls, change only the details (text, numbers, names) to match the new task.")
+
+
+def run_big(app, goal):
+    """Whole-job replay from memory if this exact big task was done before; else split -> run each part -> remember
+    the whole job as one replay."""
+    t0 = time.time()
+    try:
+        import hindsight_mem as hm
+        rep, _ = hm.task_memory(goal, app)
+    except Exception:
+        rep = None
+    if rep:
+        r = run(app, goal, replay_steps=rep)   # exact replay from memory, no AI
+        r["big"] = True
+        return r
+    try:                                     # learn from a SIMILAR past success: adapt its steps (one quick call)
+        import hindsight_mem as hm
+        sim = hm.similar_success(goal, _app_key(find_app_window(app), app) if find_app_window(app) else app)
+    except Exception:
+        sim = None
+    if sim:
+        try:
+            import agent_cursor
+            agent_cursor.say("Adapting a past success")
+        except Exception:
+            pass
+        steps, label = _brain(ADAPT.format(app=app, pgoal=sim["goal"], psteps=json.dumps(sim["steps"])[:3000],
+                                           goal=goal))
+        if steps:
+            r = run(app, goal, preset=steps)
+            r.update(big=True, adapted_from=sim["goal"], adapt_brain=label)
+            if r.get("ok"):
+                return r
+    parts = split_goal(app, goal)
+    try:
+        import agent_cursor
+        agent_cursor.say("Plan: %d parts" % len(parts))
+    except Exception:
+        pass
+    done, ok, plans, brains = [], True, 0, []
+    for p in parts:
+        r = run(app, p)
+        if not r.get("ok"):                 # one retry: the screen has changed, a fresh look usually fixes it
+            done += [d for d in r.get("done", []) if d.get("ok")]
+            r = run(app, p)
+        done += r.get("done", [])
+        plans += r.get("plans") or 0
+        brains += r.get("brain") or []
+        if not r.get("ok"):
+            ok = False
+            break
+    secs = time.time() - t0
+    if ok and done:
+        try:
+            import hindsight_mem as hm
+            hm.bg(hm.remember_task, goal, [json.dumps(d["step"], ensure_ascii=False) for d in done], True, secs,
+                  app=_app_key(find_app_window(app), app) if find_app_window(app) else app,
+                  raw_steps=[d["step"] for d in done])
+        except Exception:
+            pass
+    return {"ok": ok, "app": app, "seconds": round(secs, 2), "replay": False, "parts": parts, "plans": plans,
+            "brain": brains, "done": done, "big": True}

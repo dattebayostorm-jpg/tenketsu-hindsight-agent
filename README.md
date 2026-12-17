@@ -13,7 +13,17 @@ It is the computer-use engine of **Tenketsu One**, my personal AI assistant for 
 | Run 2 | **1.27 s** | Hindsight replay, no AI call |
 | Run 3 | **1.25 s** | Hindsight replay, no AI call |
 
-*Measured on my laptop (Windows 11, Core 7 240H) on 17 Dec 2026. Numbers vary with network and the free API tiers.*
+**Bigger task, one sentence:** *"open excel and create a blank workbook, then make a monthly budget: headers Item and
+Cost, rows Rent 1950, Food 640, Internet 99, Transport 210, Phone 75, then a Total row with a SUM formula, and make the
+header row (A1:B1) bold"*
+
+| Run | Time (stopwatch, incl. opening Excel) | How | Result read back from Excel |
+|---|---|---|---|
+| 1 | 20.4 s | Hindsight found a **verified similar task** (other numbers); the AI adapted it | Total 2974 ✅ |
+| 2 | **9.5 s** | Exact replay from Hindsight, no AI call | Total 2974 ✅ |
+
+*Measured on my laptop (Windows 11, Core 7 240H) on 17 Dec 2026. Numbers vary with network and the free API tiers.
+Demo video: `demos/hwh_record.py` + `demos/hwh_make_video.py` recorded and edited it.*
 
 ---
 
@@ -39,6 +49,15 @@ Three separate Hindsight **memory banks**, each with its own mission:
 | `tk-workflows` | Every task: goal, app, steps, success/failure, seconds, failure reason. Tagged `app:<name>`, `goal:<slug>`, `ok`/`failed`; the exact steps are kept in metadata. | **Exact replay** (same goal + app + `ok` tag → steps from metadata) and **hints** (related past tasks, including failures to avoid) |
 | `tk-user` | What the person says in chat (Hindsight extracts the facts). | Personal context for every chat reply ("you're building Tenketsu One for HackwithHyderabad, you prefer short answers") |
 | `tk-defender` | Security alerts on the PC and what happened next: dismissed as a false alarm, IP blocked as a real threat, or the security model's verdict. Tagged by alert key and attacker IP. | **Alert history** in ~0.8 s: "seen 3× before, you dismissed it as safe twice". Medium alerts dismissed twice stop popping up; **high alerts always pop up**, so memory never hides real danger. |
+
+Two more memory behaviours for **big tasks**:
+
+- **Verified templates.** "Every step ran" is not proof. A task whose *result was checked in the app* is stored with a
+  `verified` tag. When a new task looks like a verified one (same app, different details), Hindsight returns it and
+  the AI only adapts the details in one quick call, instead of inventing a 20-step plan.
+- **Exact-goal fingerprints.** Replays are keyed by a hash of the whole goal, so two long goals that start the same
+  way (same words, different numbers) never share a replay. (This was a real bug found while testing.)
+- If there is no similar task, a big goal is **split into small sub-tasks**, each easy for a fast model.
 
 Hindsight calls used: `retain` (async, so the agent never waits on it), `recall` with **tags** (one fast call
 returns the exact replay *and* the hints), and `reflect` (asked once in an earlier version; removed from the hot
